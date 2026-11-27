@@ -22,7 +22,7 @@ class DisplayTests(unittest.TestCase):
 
         rendered = render_events([event])
 
-        self.assertIn("2027-05-12", rendered)
+        self.assertIn("12.05.2027", rendered)
         self.assertIn("20:30", rendered)
         self.assertIn("Bar Kotelo", rendered)
         self.assertIn("Band One, Band Two", rendered)
