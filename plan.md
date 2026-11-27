@@ -32,9 +32,9 @@ Python programming language, version 3+.
 ### Libraries
 
 - `httpx` for HTTP requests.
-- `BeautifulSoup4` for HTML parsing.
+- `BeautifulSoup4` for HTML parsing, if the built-in HTMLParser is not enough.
 - `dateparser` for Finnish and English date formats.
-- `extruct` for extracting JSON-LD and other structured metadata.
+- `extruct` for extracting JSON-LD and other structured metadata, if needed.
 - `Rich` for attractive terminal output.
 
 ## Planned program structure

@@ -12,7 +12,7 @@ def render_events(events: Sequence[Event]) -> str:
     headers = ("DATE", "TIME", "VENUE", "ARTISTS", "URL")
     rows = [
         (
-            event.date.strftime("%d.%m.%Y"),
+            event.date.strftime("%a %d.%m.%Y"),
             event.start_time.strftime("%H:%M") if event.start_time else "-",
             event.venue,
             ", ".join(event.artists),
