@@ -1,7 +1,7 @@
 # Hevikeikat
 
-A command-line music gig scanner. Venue collectors are not implemented yet; the
-CLI currently runs offline and reports that there are no upcoming gigs.
+A command-line music gig scanner. The CLI currently collects upcoming events
+from Bar Kotelo.
 
 ## Setup
 
@@ -21,3 +21,6 @@ python3 -m venv .venv
 ```sh
 .venv/bin/python -m unittest discover -s tests
 ```
+
+Collector tests use saved HTML pages in `tests/fixtures` and do not require a
+live network connection.
