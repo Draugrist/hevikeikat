@@ -35,9 +35,16 @@ def load_musicbrainz_config(path: Path = Path("config.json")) -> MusicBrainzConf
 
 
 class GenreEnricher:
-    def __init__(self, config: MusicBrainzConfig, cache_path: Path = DEFAULT_CACHE_PATH) -> None:
+    def __init__(
+        self,
+        config: MusicBrainzConfig | None,
+        cache_path: Path = DEFAULT_CACHE_PATH,
+        *,
+        search_enabled: bool = True,
+    ) -> None:
         self.config = config
         self.cache_path = cache_path
+        self.search_enabled = search_enabled
         self._cache = self._load_cache()
         self._last_request_at: float | None = None
         self._rate_limited = False
@@ -73,6 +80,12 @@ class GenreEnricher:
         logger.debug("Saved %d artist entries to genre cache at %s", len(self._cache), self.cache_path)
 
     def _fetch_genres(self, artist: str) -> tuple[str, ...] | None:
+        if not self.search_enabled:
+            logger.debug("Skipping MusicBrainz lookup for %r because cached-only mode is enabled", artist)
+            return None
+        if self.config is None:
+            logger.debug("Skipping MusicBrainz lookup for %r because no configuration is available", artist)
+            return None
         if self._rate_limited:
             logger.debug("Skipping MusicBrainz lookup for %r after a previous 503 response", artist)
             return None

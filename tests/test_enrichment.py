@@ -130,6 +130,18 @@ class GenreEnricherTests(unittest.TestCase):
 
         self.assertEqual(config.user_agent, "HevikeikatApp/2.0.1 ( fan@example.com )")
 
+    def test_skip_mode_returns_cached_genres_without_network_request(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            cache_path = Path(directory) / "artists.json"
+            cache_path.write_text('{"Example Band": ["Rock"]}', encoding="utf-8")
+            enricher = GenreEnricher(None, cache_path, search_enabled=False)
+
+            with patch("hevikeikat.enrichment.musicbrainz.httpx.get") as get:
+                self.assertEqual(enricher.genres_for("Example Band"), ("Rock",))
+                self.assertEqual(enricher.genres_for("Missing Band"), ())
+
+            get.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

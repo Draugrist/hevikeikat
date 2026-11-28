@@ -22,6 +22,13 @@ User-Agent for MusicBrainz lookups.
 .venv/bin/python -m hevikeikat
 ```
 
+Use `--verbose` / `-v` to enable debug logging. Use `--skip` to avoid
+MusicBrainz searches and return genre information only from the local cache.
+
+```sh
+.venv/bin/python -m hevikeikat --verbose --skip
+```
+
 ## Test
 
 ```sh

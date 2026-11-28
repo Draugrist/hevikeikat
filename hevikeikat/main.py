@@ -1,3 +1,4 @@
+import argparse
 import logging
 
 from .collectors.base import Collector
@@ -11,10 +12,35 @@ logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
 COLLECTORS: tuple[Collector, ...] = (BarKoteloCollector(),)
 
 
-def main() -> int:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Collect upcoming Hevikeikat gigs.")
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="enable debug logging",
+    )
+    parser.add_argument(
+        "--skip",
+        action="store_true",
+        help="skip MusicBrainz searches and use only cached genre values",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    logging.getLogger().setLevel(logging.DEBUG if args.verbose else logging.WARNING)
+
     events = collect_events(COLLECTORS)
-    config = load_musicbrainz_config()
     artists = dict.fromkeys(artist for event in events for artist in event.artists)
-    genres_by_artist = GenreEnricher(config).enrich_artists(artists)
+
+    if args.skip:
+        enricher = GenreEnricher(config=None, search_enabled=False)
+    else:
+        config = load_musicbrainz_config()
+        enricher = GenreEnricher(config=config)
+
+    genres_by_artist = enricher.enrich_artists(artists)
     display_events(events, genres_by_artist=genres_by_artist)
     return 0
