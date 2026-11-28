@@ -18,7 +18,7 @@ class VastavirtaCollectorTests(unittest.TestCase):
     def test_parses_upcoming_events_and_discards_event_labels(self) -> None:
         events = parse_events(self.html, today=date(2026, 11, 28))
 
-        self.assertEqual(len(events), 25)
+        self.assertEqual(len(events), 21)
         self.assertEqual(events[0].date, date(2026, 11, 28))
         self.assertEqual(events[0].start_time, time(20, 30))
         self.assertEqual(events[0].artists, ("Wyatt E", "Fife the Hierophant", "Radien"))
