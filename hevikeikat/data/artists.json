@@ -1,68 +1,54 @@
 {
-  "DIE OBERHERREN (SWE)": [
-    "Rock"
+  "Die Oberherren": [
+    "gothic rock"
   ],
-  "DHARMA GUNS": [
-    "Rock"
+  "Dharma Guns": [
+    "rock",
+    "heavy metal"
   ],
-  "ROB COFFINSHAKER (SWE)": [
-    "Rock"
+  "Rob Coffinshaker": [],
+  "Aeonian Sorrow": [
+    "death metal",
+    "death-doom metal",
+    "funeral doom metal",
+    "metal",
+    "doom metal",
+    "death doom metal"
   ],
-  "AEONIAN SORROW (FI/GR)": [
-    "Rock"
+  "As The Sun Falls": [
+    "melodic death metal"
   ],
-  "AS THE SUN FALLS (FI)": [
-    "Rock"
+  "Halls Of Oblivion": [],
+  "Kuukivi": [],
+  "Nam (Nahka-Asiamiehet)": [
+    "black metal",
+    "punk",
+    "dark ambient"
   ],
-  "HALLS OF OBLIVION (DE)": [
-    "Rock"
+  "Kaide Luukkonen & Lupaus": [],
+  "Meteor Vortex": [
+    "rock",
+    "psych rock",
+    "space rock",
+    "stoner rock"
   ],
-  "KUUKIVI": [
-    "Rock"
+  "Malamute": [],
+  "Green King": [
+    "heavy metal"
   ],
-  "NAM (NAHKA-ASIAMIEHET)": [
-    "Rock"
+  "King Coyote": [],
+  "Monsternaut": [
+    "rock",
+    "doom metal",
+    "psychedelic rock",
+    "stoner metal",
+    "heavy psych"
   ],
-  "KAIDE LUUKKONEN & LUPAUS": [
-    "Rock"
-  ],
-  "METEOR VORTEX": [
-    "Rock"
-  ],
-  "MALAMUTE": [
-    "Rock"
-  ],
-  "GREEN KING": [
-    "Rock"
-  ],
-  "KING COYOTE": [
-    "Rock"
-  ],
-  "MONSTERNAUT": [
-    "Rock"
-  ],
-  "CRANEIUM": [
-    "Rock"
-  ],
-  "ORBITER": [
-    "Rock"
-  ],
-  "SAPATA": [
-    "Rock"
-  ],
-  "ASTRAL SLEEP": [
-    "Rock"
-  ],
-  "DARK KOMET": [
-    "Rock"
-  ],
-  "SYDÄNYÖN EVANKELIUMI II:": [
-    "Rock"
-  ],
-  "HORNA": [
-    "Rock"
-  ],
-  "KRATTI": [
-    "Rock"
+  "Craneium": [
+    "desert rock",
+    "doom metal",
+    "rock",
+    "stoner metal",
+    "stoner rock"
   ]
 }

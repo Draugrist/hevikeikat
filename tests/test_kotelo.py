@@ -34,15 +34,23 @@ class BarKoteloCollectorTests(unittest.TestCase):
         )
         self.assertEqual(
             events[0].artists,
-            ("WHAT AWAITS US", "TRAITORS AMONG US", "LUST FOR LILY"),
+            ("What Awaits Us", "Traitors Among Us", "Lust For Lily"),
+        )
+        self.assertEqual(
+            events[1].artists,
+            ("Die Oberherren", "Dharma Guns", "Rob Coffinshaker"),
+        )
+        self.assertEqual(
+            events[3].artists,
+            ("Kuukivi", "Nam (Nahka-Asiamiehet)", "Kaide Luukkonen & Lupaus"),
         )
         self.assertEqual(
             events[4].artists,
-            ("METEOR VORTEX", "MALAMUTE", "GREEN KING"),
+            ("Meteor Vortex", "Malamute", "Green King"),
         )
         self.assertEqual(
             events[5].artists,
-            ("KING COYOTE", "MONSTERNAUT", "CRANEIUM", "ORBITER"),
+            ("King Coyote", "Monsternaut", "Craneium", "Orbiter"),
         )
         self.assertEqual(events[0].start_time, time(22, 0))
         self.assertEqual(events[1].start_time, time(21, 30))
@@ -72,7 +80,7 @@ class BarKoteloCollectorTests(unittest.TestCase):
         )
         self.assertEqual(
             events[0].artists,
-            ("KING COYOTE", "MONSTERNAUT", "CRANEIUM", "ORBITER"),
+            ("King Coyote", "Monsternaut", "Craneium", "Orbiter"),
         )
 
 
