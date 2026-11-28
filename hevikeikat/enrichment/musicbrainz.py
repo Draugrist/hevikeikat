@@ -11,7 +11,7 @@ import httpx
 
 DEFAULT_CACHE_PATH = Path(__file__).parent.parent / "data" / "artists.json"
 MUSICBRAINZ_SEARCH_URL = "https://musicbrainz.org/ws/2/artist/"
-REQUEST_INTERVAL_SECONDS = 1.0
+REQUEST_INTERVAL_SECONDS = 1.2
 REQUEST_TIMEOUT_SECONDS = 10.0
 logger = logging.getLogger(__name__)
 
