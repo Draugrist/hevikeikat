@@ -4,6 +4,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import httpx
+
 from hevikeikat.enrichment.musicbrainz import (
     GenreEnricher,
     MusicBrainzConfig,
@@ -12,21 +14,109 @@ from hevikeikat.enrichment.musicbrainz import (
 
 
 class GenreEnricherTests(unittest.TestCase):
-    def test_returns_mock_genre_and_persists_it_without_network_access(self) -> None:
+    def test_fetches_genres_with_configured_user_agent_and_caches_them(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            cache_path = Path(directory) / "artists.json"
+            enricher = GenreEnricher(MusicBrainzConfig("fan@example.com", "1.2.3"), cache_path)
+            response = httpx.Response(
+                200,
+                json={"artists": [{"genres": [{"name": "Metal"}, {"name": "Rock"}]}]},
+                request=httpx.Request("GET", "https://musicbrainz.org/ws/2/artist/"),
+            )
+
+            with patch("hevikeikat.enrichment.musicbrainz.httpx.get", return_value=response) as get:
+                self.assertEqual(enricher.genres_for("Example Band"), ("Metal", "Rock"))
+                self.assertEqual(enricher.genres_for("Example Band"), ("Metal", "Rock"))
+
+            get.assert_called_once_with(
+                "https://musicbrainz.org/ws/2/artist/",
+                params={"query": "artist:Example Band", "fmt": "json", "limit": 1},
+                headers={"User-Agent": "HevikeikatApp/1.2.3 ( fan@example.com )"},
+                timeout=10.0,
+            )
+
+            self.assertEqual(
+                json.loads(cache_path.read_text(encoding="utf-8")),
+                {"Example Band": ["Metal", "Rock"]},
+            )
+
+    def test_logs_cache_miss_and_hit_at_debug_level(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            enricher = GenreEnricher(
+                MusicBrainzConfig("fan@example.com", "1.2.3"),
+                Path(directory) / "artists.json",
+            )
+            response = httpx.Response(
+                200,
+                json={"artists": [{"genres": [{"name": "Metal"}]}]},
+                request=httpx.Request("GET", "https://musicbrainz.org/ws/2/artist/"),
+            )
+
+            with (
+                patch("hevikeikat.enrichment.musicbrainz.httpx.get", return_value=response),
+                self.assertLogs("hevikeikat.enrichment.musicbrainz", level="DEBUG") as captured,
+            ):
+                enricher.genres_for("Example Band")
+                enricher.genres_for("Example Band")
+
+        self.assertIn("Genre cache miss for 'Example Band'", captured.output[0])
+        self.assertTrue(any("Genre cache hit for 'Example Band'" in message for message in captured.output))
+
+    def test_waits_until_one_second_between_requests(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            enricher = GenreEnricher(
+                MusicBrainzConfig("fan@example.com", "1.2.3"),
+                Path(directory) / "artists.json",
+            )
+            response = httpx.Response(
+                200,
+                json={"artists": []},
+                request=httpx.Request("GET", "https://musicbrainz.org/ws/2/artist/"),
+            )
+
+            with (
+                patch("hevikeikat.enrichment.musicbrainz.httpx.get", return_value=response) as get,
+                patch("hevikeikat.enrichment.musicbrainz.time.monotonic", side_effect=[10.0, 10.25, 11.0]),
+                patch("hevikeikat.enrichment.musicbrainz.time.sleep") as sleep,
+            ):
+                self.assertEqual(enricher.genres_for("First Band"), ())
+                self.assertEqual(enricher.genres_for("Second Band"), ())
+
+            sleep.assert_called_once_with(0.75)
+            self.assertEqual(get.call_count, 2)
+
+    def test_does_not_cache_failed_musicbrainz_request(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             cache_path = Path(directory) / "artists.json"
             enricher = GenreEnricher(MusicBrainzConfig("fan@example.com", "1.2.3"), cache_path)
 
-            with patch("httpx.Client", side_effect=AssertionError("network client must not be used")):
-                self.assertEqual(enricher.genres_for("Example Band"), ("Rock",))
+            with patch(
+                "hevikeikat.enrichment.musicbrainz.httpx.get",
+                side_effect=httpx.ConnectError("offline"),
+            ):
+                self.assertEqual(enricher.genres_for("Example Band"), ())
 
-            self.assertEqual(
-                json.loads(cache_path.read_text(encoding="utf-8")),
-                {"Example Band": ["Rock"]},
+            self.assertFalse(cache_path.exists())
+
+    def test_stops_lookups_after_service_unavailable_response(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            enricher = GenreEnricher(
+                MusicBrainzConfig("fan@example.com", "1.2.3"),
+                Path(directory) / "artists.json",
             )
-            cached = GenreEnricher(MusicBrainzConfig("fan@example.com", "1.2.3"), cache_path)
-            with patch.object(cached, "_fetch_genres", side_effect=AssertionError("cache miss")):
-                self.assertEqual(cached.genres_for("Example Band"), ("Rock",))
+            response = httpx.Response(
+                503,
+                request=httpx.Request("GET", "https://musicbrainz.org/ws/2/artist/"),
+            )
+
+            with patch(
+                "hevikeikat.enrichment.musicbrainz.httpx.get",
+                return_value=response,
+            ) as get:
+                self.assertEqual(enricher.genres_for("First Band"), ())
+                self.assertEqual(enricher.genres_for("Second Band"), ())
+
+            get.assert_called_once()
 
     def test_builds_user_agent_from_config_file(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
