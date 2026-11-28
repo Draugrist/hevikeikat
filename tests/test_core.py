@@ -3,12 +3,33 @@ import unittest
 from datetime import date, time
 
 from hevikeikat.collectors.base import Event
-from hevikeikat.display import _build_table, display_events, render_events
+from hevikeikat.display import _build_table, display_events, filter_metal_events, render_events
 from hevikeikat.runner import collect_events
 from hevikeikat.main import parse_args
 
 
 class DisplayTests(unittest.TestCase):
+    def test_filter_metal_events_keeps_events_with_metal_genres(self) -> None:
+        metal_event = Event(
+            date=date(2027, 5, 12),
+            venue="Metal Venue",
+            url="https://example.test/metal",
+            artists=("Metal Band",),
+        )
+        other_event = Event(
+            date=date(2027, 5, 13),
+            venue="Rock Venue",
+            url="https://example.test/rock",
+            artists=("Rock Band",),
+        )
+
+        filtered = filter_metal_events(
+            [metal_event, other_event],
+            {"Metal Band": ("metalcore",), "Rock Band": ("post-rock",)},
+        )
+
+        self.assertEqual(filtered, [metal_event])
+
     def test_empty_events_have_clear_message(self) -> None:
         rendered = render_events([])
 
@@ -238,12 +259,18 @@ class ArgumentTests(unittest.TestCase):
 
         self.assertFalse(args.verbose)
         self.assertFalse(args.skip)
+        self.assertFalse(args.all)
 
     def test_verbose_and_skip_arguments_are_enabled(self) -> None:
         args = parse_args(["--verbose", "--skip"])
 
         self.assertTrue(args.verbose)
         self.assertTrue(args.skip)
+
+    def test_all_argument_is_enabled(self) -> None:
+        args = parse_args(["--all"])
+
+        self.assertTrue(args.all)
 
 
 if __name__ == "__main__":

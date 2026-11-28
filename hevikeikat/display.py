@@ -87,15 +87,28 @@ def _event_emphasis_style(
     artists: Sequence[str],
     genres_by_artist: Mapping[str, Sequence[str]],
 ) -> str | None:
-    tokens = {
-        token
+    if is_metal_event(artists, genres_by_artist):
+        return "bold bright_yellow"
+    return None
+
+
+def is_metal_event(
+    artists: Sequence[str],
+    genres_by_artist: Mapping[str, Sequence[str]],
+) -> bool:
+    return any(
+        token.startswith("metal")
         for artist in artists
         for genre in genres_by_artist.get(artist, ())
         for token in re.findall(r"\w+", genre.casefold())
-    }
-    if any(token.startswith("metal") for token in tokens):
-        return "bold bright_yellow"
-    return None
+    )
+
+
+def filter_metal_events(
+    events: Sequence[Event],
+    genres_by_artist: Mapping[str, Sequence[str]],
+) -> list[Event]:
+    return [event for event in events if is_metal_event(event.artists, genres_by_artist)]
 
 
 def _build_table(

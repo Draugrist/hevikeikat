@@ -5,7 +5,7 @@ from .collectors.base import Collector
 from .collectors.kotelo import BarKoteloCollector
 from .collectors.maanalainen import MaanalainenCollector
 from .collectors.vastavirta import VastavirtaCollector
-from .display import display_events
+from .display import display_events, filter_metal_events
 from .enrichment.musicbrainz import GenreEnricher, load_musicbrainz_config
 from .runner import collect_events
 
@@ -27,6 +27,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="skip MusicBrainz searches and use only cached genre values",
     )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="display all events, not only metal events",
+    )
     return parser.parse_args(argv)
 
 
@@ -45,5 +50,6 @@ def main(argv: list[str] | None = None) -> int:
         enricher = GenreEnricher(config=config)
 
     genres_by_artist = enricher.enrich_artists(artists)
-    display_events(events, genres_by_artist=genres_by_artist)
+    displayed_events = events if args.all else filter_metal_events(events, genres_by_artist)
+    display_events(displayed_events, genres_by_artist=genres_by_artist)
     return 0
