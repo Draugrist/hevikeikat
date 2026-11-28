@@ -1,4 +1,5 @@
 {
   "contact_email": "musicfan@example.com",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "lastfm_api_key": ""
 }

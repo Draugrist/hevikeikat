@@ -16,7 +16,9 @@ GENRE_SUPPRESSION_RULES = {
     "metalcore": ("metal",),
     "stoner rock": ("stoner metal",),
 }
-IGNORED_GENRES = {"seen live", "singer-songwriter"}
+IGNORED_GENRES = {"seen live", "singer-songwriter", "finnish", "finland", "european",
+    "nordic", "estonian", "germany", "england", "suomi", "france", "korean", "deutsch",
+    "german", "spanish", "spain", "american", "all"}
 
 
 def _focused_genres(genres: Sequence[str]) -> tuple[str, ...]:

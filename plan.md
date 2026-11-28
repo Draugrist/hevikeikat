@@ -149,3 +149,17 @@ Non-interactive terminal output with table of date, venue, link to event, bands 
 
 - If one collector fails, the run should log it but continue.
 - If MusicBrainz fails, it should be ignored for that run.
+
+## Last.fm instead of MusicBrainz
+
+Because MusicBrainz is a rate limited, we can use Last.fm API for gettings genres.
+Prefer Last.fm for genre search if the API key has been set in config.
+
+URL http://ws.audioscrobbler.com/2.0/?method=artist.gettoptags&artist=ARTIST_NAME&api_key=YOUR_API_KEY&format=json
+Use the same User-Agent header as with MusicBrainz.
+
+Example response:
+```json
+{"toptags":{"tag":[{"count":100,"name":"spanish","url":"https://www.last.fm/tag/spanish"},{"count":100,"name":"indie","url":"https://www.last.fm/tag/indie"},{"count":66,"name":"powerpop","url":"https://www.last.fm/tag/powerpop"},{"count":17,"name":"spain","url":"https://www.last.fm/tag/spain"},{"count":8,"name":"tontipop","url":"https://www.last.fm/tag/tontipop"}],"@attr":{"artist":"Malamute"}}}
+```
+

@@ -18,25 +18,20 @@
   "As The Sun Falls": [
     "melodic death metal"
   ],
-  "Halls Of Oblivion": [],
-  "Kuukivi": [],
   "Nam (Nahka-Asiamiehet)": [
     "black metal",
     "punk",
     "dark ambient"
   ],
-  "Kaide Luukkonen & Lupaus": [],
   "Meteor Vortex": [
     "rock",
     "psych rock",
     "space rock",
     "stoner rock"
   ],
-  "Malamute": [],
   "Green King": [
     "heavy metal"
   ],
-  "King Coyote": [],
   "Monsternaut": [
     "rock",
     "doom metal",
@@ -82,7 +77,6 @@
     "dark ambient",
     "psychedelic"
   ],
-  "Radien": [],
   "Rückwater": [
     "rock",
     "alternative rock",
@@ -92,5 +86,405 @@
     "stoner metal",
     "hard rock"
   ],
-  "Soul Gutter": []
+  "Discoteca Fatale": [
+    "House",
+    "electronic",
+    "finnish",
+    "experimental",
+    "synth",
+    "darkwave",
+    "Electroclash",
+    "DIsco House",
+    "european",
+    "nordic"
+  ],
+  "Säädöt": [
+    "finnish"
+  ],
+  "Tabloited": [
+    "punk",
+    "diy",
+    "estonian",
+    "ramopunk"
+  ],
+  "Ingrid Yö": [
+    "finnish"
+  ],
+  "Unta": [
+    "synthpop",
+    "electronic",
+    "dream pop",
+    "finnish"
+  ],
+  "Inariveljet": [
+    "finnish",
+    "folk",
+    "neofolk",
+    "ethnic",
+    "luohti",
+    "joik"
+  ],
+  "Hautaustoimisto": [
+    "hardcore punk",
+    "hc punk"
+  ],
+  "Vacuous": [
+    "death metal",
+    "old school death metal",
+    "atmospheric death metal",
+    "OSDM",
+    "england",
+    "new wave of old school death metal",
+    "metal",
+    "metalcore",
+    "sludgecore",
+    "atmospheric"
+  ],
+  "Dome Runner": [
+    "industrial metal",
+    "Godflesh",
+    "finland",
+    "Sludge",
+    "industrial groove metal",
+    "sludge metal",
+    "industrial sludge metal"
+  ],
+  "Throat": [
+    "noise rock",
+    "Sludge",
+    "finnish",
+    "Stoner Rock",
+    "power electronics",
+    "sludge metal",
+    "hardcore",
+    "noise",
+    "metalcore",
+    "rock"
+  ],
+  "Sisar": [
+    "dream pop",
+    "shoegaze",
+    "dreampop",
+    "DOOMGAZE"
+  ],
+  "Are": [
+    "Hip-Hop",
+    "rap",
+    "Suomirap",
+    "hip hop",
+    "finnish",
+    "skill street entertainment",
+    "Suomi Hip-hop",
+    "finland",
+    "hard rock",
+    "suomihoppi"
+  ],
+  "Ayno": [
+    "rock",
+    "pop",
+    "k-pop",
+    "france",
+    "Korean"
+  ],
+  "Breiska": [
+    "finnish",
+    "rap"
+  ],
+  "Palone": [
+    "Deutschrap",
+    "rap",
+    "german",
+    "hip hop",
+    "deep",
+    "Hip-Hop",
+    "intelligent",
+    "deutsch",
+    "German hip hop",
+    "hiphop"
+  ],
+  "Haexler": [
+    "grindcore",
+    "hardcore",
+    "powerviolence",
+    "punk",
+    "hardcore punk",
+    "Grind",
+    "techno",
+    "diy",
+    "Hardcorepunk"
+  ],
+  "Suitsuke": [
+    "powerviolence"
+  ],
+  "Dehumanisaatio": [
+    "punk"
+  ],
+  "Mielivalta": [
+    "hardcore",
+    "finnish",
+    "hardcore punk"
+  ],
+  "Hot Heros": [
+    "jazz",
+    "free jazz",
+    "finland",
+    "finnish"
+  ],
+  "Rock Siltanen Group": [
+    "finland",
+    "rock",
+    "pop"
+  ],
+  "Vengeful Blood": [
+    "finnish",
+    "hardcore",
+    "hardcore punk",
+    "metallic hardcore"
+  ],
+  "Forced Humility": [
+    "hardcore",
+    "finnish",
+    "hardcore punk"
+  ],
+  "Tunkio": [
+    "grindcore",
+    "goregrind",
+    "finland",
+    "raw grindcore",
+    "raw grindcore finland"
+  ],
+  "Bolt Cross": [
+    "crossover",
+    "thrash metal",
+    "finland",
+    "finnish"
+  ],
+  "Dross": [
+    "black metal",
+    "depressive black metal",
+    "punk",
+    "Power metal",
+    "thrash metal",
+    "Swedish Punk",
+    "swedish",
+    "hardcore punk",
+    "american",
+    "experimental"
+  ],
+  "Astral Sleep": [
+    "doom metal",
+    "Death Doom Metal",
+    "finnish",
+    "Traditional Doom Metal",
+    "Doom",
+    "funeral doom metal",
+    "finland",
+    "Epic Doom Metal",
+    "funeral doom",
+    "doom death metal"
+  ],
+  "Dark Komet": [
+    "finnish",
+    "industrial metal",
+    "sludge metal",
+    "industrial sludge metal"
+  ],
+  "Jaakko & Jay": [
+    "folk punk",
+    "punk",
+    "punk rock",
+    "finnish",
+    "folk",
+    "acoustic",
+    "All",
+    "acoustic hardcore",
+    "alternative",
+    "pop"
+  ],
+  "Horna": [
+    "black metal",
+    "raw black metal",
+    "Finnish Black Metal",
+    "finnish",
+    "metal",
+    "true black metal",
+    "finland",
+    "finnish metal",
+    "satanic black metal",
+    "old school black metal"
+  ],
+  "Kratti": [
+    "black metal",
+    "Finnish Black Metal",
+    "finnish"
+  ],
+  "Sado Mode": [
+    "Harsh EBM",
+    "Aggrotech",
+    "finnish",
+    "ebm",
+    "terror ebm"
+  ],
+  "Radien": [
+    "Sludge",
+    "Doom",
+    "noise",
+    "sludge metal",
+    "punk",
+    "doom metal",
+    "metal",
+    "Sludge Doom",
+    "drone",
+    "finnish"
+  ],
+  "Soul Gutter": [
+    "hardcore",
+    "metal",
+    "grindcore",
+    "black metal",
+    "death metal",
+    "finnish"
+  ],
+  "Liane": [],
+  "20 000 Hz": [],
+  "Pelle Miljoona & Pispala Punks": [],
+  "Purran lista": [],
+  "Halls Of Oblivion": [
+    "Melodic Death Metal",
+    "black metal",
+    "melodic black metal",
+    "metal",
+    "death metal",
+    "germany"
+  ],
+  "Loppuromahdus": [],
+  "Kuukivi": [],
+  "Kaide Luukkonen & Lupaus": [],
+  "J Kvalia": [],
+  "Kape": [],
+  "Lama J": [],
+  "Malamute": [
+    "spanish",
+    "indie",
+    "powerpop",
+    "spain",
+    "tontipop"
+  ],
+  "Taneli Harma": [],
+  "King Coyote": [],
+  "Klr": [],
+  "Taikakaulin": [],
+  "Armoton": [],
+  "Moppi": [],
+  "Topi Korhonen Kerho": [],
+  "Oudot Ajat": [],
+  "Sewer Altar": [],
+  "Afternoon Omens": [],
+  "Kirjakerho": [],
+  "Kuolema-duo": [],
+  "Vision 2000": [],
+  "Hulda Huima duo": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Putkireiska": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Mimosa & Pada": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Sydänyön Evankeliumi Ii:": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Dj Mänty": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "R4VITY-bingo": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Mph3": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Kaista Goes Vastavirta": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "’Áháchí": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Kotidisko Risto & Erkki Käsimerkki": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Tähdet & Don": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Ville Leinonen & Hot Heros": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Ben Hillo": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Sumu + kikkerikisat": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "KoKuFa (Konsta, Kusti & Faarao)": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Niko Ikon": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Kinnuset": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Fredrik Ljungkvist & Jonathan Bäckström & Joonas Leppänen": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Sin-Kal-Zón": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Rääkkäys": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Saara Heikkilä & Saki Yokayama": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Bluna-O": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Älyämpäri": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Uto Epilä": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "DJ Meskaliini (raplive) + yllätyksiä": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Nuori Ilves": {
+    "status": "not_found",
+    "provider": "lastfm"
+  }
 }

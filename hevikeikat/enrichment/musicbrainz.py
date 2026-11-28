@@ -11,6 +11,7 @@ import httpx
 
 DEFAULT_CACHE_PATH = Path(__file__).parent.parent / "data" / "artists.json"
 MUSICBRAINZ_SEARCH_URL = "https://musicbrainz.org/ws/2/artist/"
+LASTFM_API_URL = "https://ws.audioscrobbler.com/2.0/"
 REQUEST_INTERVAL_SECONDS = 1.2
 REQUEST_TIMEOUT_SECONDS = 10.0
 logger = logging.getLogger(__name__)
@@ -20,6 +21,7 @@ logger = logging.getLogger(__name__)
 class MusicBrainzConfig:
     contact_email: str
     version: str
+    lastfm_api_key: str | None = None
 
     @property
     def user_agent(self) -> str:
@@ -31,6 +33,7 @@ def load_musicbrainz_config(path: Path = Path("config.json")) -> MusicBrainzConf
     return MusicBrainzConfig(
         contact_email=values["contact_email"],
         version=values["version"],
+        lastfm_api_key=values.get("lastfm_api_key") or None,
     )
 
 
@@ -45,6 +48,7 @@ class GenreEnricher:
         self.config = config
         self.cache_path = cache_path
         self.search_enabled = search_enabled
+        self._lastfm_not_found: set[str] = set()
         self._cache = self._load_cache()
         self._last_request_at: float | None = None
         self._rate_limited = False
@@ -61,31 +65,42 @@ class GenreEnricher:
         if not isinstance(values, dict):
             logger.debug("Ignoring genre cache at %s: expected an object, got %s", self.cache_path, type(values).__name__)
             return {}
-        cache = {
-            artist: tuple(genres)
-            for artist, genres in values.items()
-            if isinstance(artist, str)
-            and isinstance(genres, list)
-            and all(isinstance(genre, str) for genre in genres)
-        }
+        cache: dict[str, tuple[str, ...]] = {}
+        for artist, genres in values.items():
+            if not isinstance(artist, str):
+                continue
+            if isinstance(genres, list) and all(isinstance(genre, str) for genre in genres):
+                cache[artist] = tuple(genres)
+            elif (
+                isinstance(genres, dict)
+                and genres.get("status") == "not_found"
+                and genres.get("provider") == "lastfm"
+            ):
+                self._lastfm_not_found.add(artist)
         logger.debug("Loaded %d artist entries from genre cache at %s", len(cache), self.cache_path)
         return cache
 
     def _save_cache(self) -> None:
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+        values: dict[str, list[str] | dict[str, str]] = {
+            artist: list(genres) for artist, genres in self._cache.items()
+        }
+        values.update({artist: {"status": "not_found", "provider": "lastfm"} for artist in self._lastfm_not_found})
         self.cache_path.write_text(
-            json.dumps(self._cache, ensure_ascii=False, indent=2) + "\n",
+            json.dumps(values, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
         logger.debug("Saved %d artist entries to genre cache at %s", len(self._cache), self.cache_path)
 
     def _fetch_genres(self, artist: str) -> tuple[str, ...] | None:
         if not self.search_enabled:
-            logger.debug("Skipping MusicBrainz lookup for %r because cached-only mode is enabled", artist)
+            logger.debug("Skipping genre lookup for %r because cached-only mode is enabled", artist)
             return None
         if self.config is None:
-            logger.debug("Skipping MusicBrainz lookup for %r because no configuration is available", artist)
+            logger.debug("Skipping genre lookup for %r because no configuration is available", artist)
             return None
+        if self.config.lastfm_api_key:
+            return self._fetch_lastfm_genres(artist)
         if self._rate_limited:
             logger.debug("Skipping MusicBrainz lookup for %r after a previous 503 response", artist)
             return None
@@ -145,7 +160,71 @@ class GenreEnricher:
         logger.debug("Found %d distinct genres for %r", len(genres), artist)
         return genres
 
+    def _fetch_lastfm_genres(self, artist: str) -> tuple[str, ...] | None:
+        if self._last_request_at is not None:
+            elapsed = time.monotonic() - self._last_request_at
+            delay = REQUEST_INTERVAL_SECONDS - elapsed
+            if delay > 0:
+                logger.debug("Waiting %.3f seconds before Last.fm lookup for %r", delay, artist)
+                time.sleep(delay)
+            self._last_request_at = time.monotonic()
+        else:
+            self._last_request_at = time.monotonic()
+
+        logger.debug("Requesting Last.fm artist genres for %r", artist)
+        try:
+            response = httpx.get(
+                LASTFM_API_URL,
+                params={
+                    "method": "artist.gettoptags",
+                    "artist": artist,
+                    "api_key": self.config.lastfm_api_key,
+                    "format": "json",
+                },
+                headers={"User-Agent": self.config.user_agent},
+                timeout=REQUEST_TIMEOUT_SECONDS,
+            )
+            response.raise_for_status()
+            logger.debug("Last.fm returned HTTP %d for %r", response.status_code, artist)
+            payload = response.json()
+        except httpx.HTTPStatusError as error:
+            logger.warning("Last.fm lookup failed for %r: %s", artist, error)
+            return None
+        except (httpx.HTTPError, ValueError) as error:
+            logger.debug("Last.fm response could not be retrieved or decoded for %r", artist, exc_info=True)
+            logger.warning("Last.fm lookup failed for %r: %s", artist, error)
+            return None
+
+        if not isinstance(payload, dict):
+            logger.debug("Last.fm response for %r was %s, expected an object", artist, type(payload).__name__)
+            return ()
+        if "error" in payload:
+            logger.warning("Last.fm lookup failed for %r: %s", artist, payload.get("message", "API error"))
+            if payload.get("error") == 6:
+                self._lastfm_not_found.add(artist)
+                self._save_cache()
+            return None
+        top_tags = payload.get("toptags")
+        tags = top_tags.get("tag", []) if isinstance(top_tags, dict) else []
+        if isinstance(tags, dict):
+            tags = [tags]
+        if not isinstance(tags, list):
+            logger.debug("Last.fm returned invalid genre data for %r: %s", artist, type(tags).__name__)
+            return ()
+        genres = tuple(
+            dict.fromkeys(
+                tag["name"]
+                for tag in tags
+                if isinstance(tag, dict) and isinstance(tag.get("name"), str)
+            )
+        )
+        logger.debug("Found %d distinct Last.fm genres for %r", len(genres), artist)
+        return genres
+
     def genres_for(self, artist: str) -> tuple[str, ...]:
+        if self.config is not None and self.config.lastfm_api_key and artist in self._lastfm_not_found:
+            logger.debug("Genre cache records %r as not found", artist)
+            return ()
         if artist in self._cache:
             logger.debug("Genre cache hit for %r (%d genres)", artist, len(self._cache[artist]))
             return self._cache[artist]
