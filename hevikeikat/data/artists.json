@@ -87,14 +87,14 @@
     "hard rock"
   ],
   "Discoteca Fatale": [
-    "House",
+    "house",
     "electronic",
     "finnish",
     "experimental",
     "synth",
     "darkwave",
-    "Electroclash",
-    "DIsco House",
+    "electroclash",
+    "disco house",
     "european",
     "nordic"
   ],
@@ -132,7 +132,7 @@
     "death metal",
     "old school death metal",
     "atmospheric death metal",
-    "OSDM",
+    "osdm",
     "england",
     "new wave of old school death metal",
     "metal",
@@ -142,18 +142,17 @@
   ],
   "Dome Runner": [
     "industrial metal",
-    "Godflesh",
     "finland",
-    "Sludge",
+    "sludge",
     "industrial groove metal",
     "sludge metal",
     "industrial sludge metal"
   ],
   "Throat": [
     "noise rock",
-    "Sludge",
+    "sludge",
     "finnish",
-    "Stoner Rock",
+    "stoner rock",
     "power electronics",
     "sludge metal",
     "hardcore",
@@ -165,12 +164,12 @@
     "dream pop",
     "shoegaze",
     "dreampop",
-    "DOOMGAZE"
+    "doomgaze"
   ],
   "Are": [
-    "Hip-Hop",
+    "hip-hop",
     "rap",
-    "Suomirap",
+    "suomirap",
     "hip hop",
     "finnish",
     "skill street entertainment",
@@ -191,15 +190,15 @@
     "rap"
   ],
   "Palone": [
-    "Deutschrap",
+    "deutschrap",
     "rap",
     "german",
     "hip hop",
     "deep",
-    "Hip-Hop",
+    "hip-hop",
     "intelligent",
     "deutsch",
-    "German hip hop",
+    "german hip hop",
     "hiphop"
   ],
   "Haexler": [
@@ -208,10 +207,10 @@
     "powerviolence",
     "punk",
     "hardcore punk",
-    "Grind",
+    "grind",
     "techno",
     "diy",
-    "Hardcorepunk"
+    "hardcorepunk"
   ],
   "Suitsuke": [
     "powerviolence"
@@ -263,9 +262,9 @@
     "black metal",
     "depressive black metal",
     "punk",
-    "Power metal",
+    "power metal",
     "thrash metal",
-    "Swedish Punk",
+    "swedish punk",
     "swedish",
     "hardcore punk",
     "american",
@@ -273,13 +272,13 @@
   ],
   "Astral Sleep": [
     "doom metal",
-    "Death Doom Metal",
+    "death doom metal",
     "finnish",
-    "Traditional Doom Metal",
-    "Doom",
+    "traditional doom metal",
+    "moom",
     "funeral doom metal",
     "finland",
-    "Epic Doom Metal",
+    "epic doom metal",
     "funeral doom",
     "doom death metal"
   ],
@@ -296,7 +295,7 @@
     "finnish",
     "folk",
     "acoustic",
-    "All",
+    "all",
     "acoustic hardcore",
     "alternative",
     "pop"
@@ -304,7 +303,7 @@
   "Horna": [
     "black metal",
     "raw black metal",
-    "Finnish Black Metal",
+    "finnish black metal",
     "finnish",
     "metal",
     "true black metal",
@@ -315,25 +314,25 @@
   ],
   "Kratti": [
     "black metal",
-    "Finnish Black Metal",
+    "finnish black metal",
     "finnish"
   ],
   "Sado Mode": [
-    "Harsh EBM",
-    "Aggrotech",
+    "harsh ebm",
+    "aggrotech",
     "finnish",
     "ebm",
     "terror ebm"
   ],
   "Radien": [
-    "Sludge",
-    "Doom",
+    "sludge",
+    "doom",
     "noise",
     "sludge metal",
     "punk",
     "doom metal",
     "metal",
-    "Sludge Doom",
+    "sludge doom",
     "drone",
     "finnish"
   ],
@@ -350,7 +349,7 @@
   "Pelle Miljoona & Pispala Punks": [],
   "Purran lista": [],
   "Halls Of Oblivion": [
-    "Melodic Death Metal",
+    "melodic death metal",
     "black metal",
     "melodic black metal",
     "metal",

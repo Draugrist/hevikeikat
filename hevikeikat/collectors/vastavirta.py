@@ -13,7 +13,7 @@ VENUE = "Vastavirta-Klubi"
 _HEADING = re.compile(r"^(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2}):(\d{2})\s*-\s*(.+)$")
 _SET_TIME = re.compile(r"\s+\(\d{1,2}[.,]\d{2}\)\s*$")
 _COUNTRY_CODE = re.compile(r"\s+\([a-z]{2,3}\)$", re.IGNORECASE)
-_IGNORED_EVENTS = {"tietovisa", "musavisa", "voimailta", "pikkujoulut", "kikkerikisat", "pikkuäcidjoulut"}
+_IGNORED_EVENTS = {"tietovisa", "musavisa", "voimailta", "pikkujoulut", "kikkerikisat", "pikkuäcidjoulut", "r4vity-bingo"}
 
 
 class _EventsParser(HTMLParser):

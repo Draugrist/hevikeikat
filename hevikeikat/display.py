@@ -15,6 +15,9 @@ from .collectors.base import Event
 GENRE_SUPPRESSION_RULES = {
     "metalcore": ("metal",),
     "stoner rock": ("stoner metal",),
+    "old school death metal": ("osdm",),
+    "hardcore punk": ("hardcorepunk",),
+    "hip-hop": ("hip hop", "hiphop",),
 }
 IGNORED_GENRES = {"seen live", "singer-songwriter", "finnish", "finland", "european",
     "nordic", "estonian", "germany", "england", "suomi", "france", "korean", "deutsch",
@@ -76,8 +79,23 @@ def _artists_text(
             focused = _focused_genres(genres)
             if focused:
                 text.append("\n  ")
-                text.append(" · ".join(focused), style="dim cyan")
+                text.append(" · ".join(focused), style="not bold dim cyan")
     return text
+
+
+def _event_emphasis_style(
+    artists: Sequence[str],
+    genres_by_artist: Mapping[str, Sequence[str]],
+) -> str | None:
+    tokens = {
+        token
+        for artist in artists
+        for genre in genres_by_artist.get(artist, ())
+        for token in re.findall(r"\w+", genre.casefold())
+    }
+    if any(token.startswith("metal") for token in tokens):
+        return "bold bright_yellow"
+    return None
 
 
 def _build_table(
@@ -104,6 +122,7 @@ def _build_table(
             Text(event.venue),
             _artists_text(event.artists, genres_by_artist),
             Text(event.url, style="cyan", no_wrap=False),
+            style=_event_emphasis_style(event.artists, genres_by_artist),
             end_section=index < len(events) - 1,
         )
     return table

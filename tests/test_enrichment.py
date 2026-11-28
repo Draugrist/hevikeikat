@@ -25,8 +25,8 @@ class GenreEnricherTests(unittest.TestCase):
             )
 
             with patch("hevikeikat.enrichment.musicbrainz.httpx.get", return_value=response) as get:
-                self.assertEqual(enricher.genres_for("Example Band"), ("Metal", "Rock"))
-                self.assertEqual(enricher.genres_for("Example Band"), ("Metal", "Rock"))
+                self.assertEqual(enricher.genres_for("Example Band"), ("metal", "rock"))
+                self.assertEqual(enricher.genres_for("Example Band"), ("metal", "rock"))
 
             get.assert_called_once_with(
                 "https://musicbrainz.org/ws/2/artist/",
@@ -37,7 +37,7 @@ class GenreEnricherTests(unittest.TestCase):
 
             self.assertEqual(
                 json.loads(cache_path.read_text(encoding="utf-8")),
-                {"Example Band": ["Metal", "Rock"]},
+                {"Example Band": ["metal", "rock"]},
             )
 
     def test_prefers_lastfm_when_api_key_is_configured(self) -> None:
@@ -47,7 +47,7 @@ class GenreEnricherTests(unittest.TestCase):
             enricher = GenreEnricher(config, cache_path)
             response = httpx.Response(
                 200,
-                json={"toptags": {"tag": [{"name": "indie"}, {"name": "rock"}, {"name": "indie"}]}},
+                json={"toptags": {"tag": [{"name": "Indie"}, {"name": "Rock"}, {"name": "INDIE"}]}},
                 request=httpx.Request("GET", "https://ws.audioscrobbler.com/2.0/"),
             )
 

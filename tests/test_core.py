@@ -3,7 +3,7 @@ import unittest
 from datetime import date, time
 
 from hevikeikat.collectors.base import Event
-from hevikeikat.display import display_events, render_events
+from hevikeikat.display import _build_table, display_events, render_events
 from hevikeikat.runner import collect_events
 from hevikeikat.main import parse_args
 
@@ -70,6 +70,49 @@ class DisplayTests(unittest.TestCase):
         self.assertIn("Rock · Punk", rendered)
         self.assertIn("Band Two", rendered)
         self.assertNotIn("Band One (Rock, Punk), Band Two", rendered)
+
+    def test_only_metal_genres_emphasize_events(self) -> None:
+        events = (
+            Event(
+                date=date(2027, 5, 12),
+                venue="Metal Venue",
+                url="https://example.test/metal",
+                artists=("Metal Band",),
+            ),
+            Event(
+                date=date(2027, 5, 13),
+                venue="Rock Venue",
+                url="https://example.test/rock",
+                artists=("Rock Band",),
+            ),
+            Event(
+                date=date(2027, 5, 14),
+                venue="Punk Venue",
+                url="https://example.test/punk",
+                artists=("Punk Band",),
+            ),
+            Event(
+                date=date(2027, 5, 15),
+                venue="Other Venue",
+                url="https://example.test/other",
+                artists=("Other Band",),
+            ),
+        )
+
+        table = _build_table(
+            events,
+            {
+                "Metal Band": ("Metalcore", "rock", "punk"),
+                "Rock Band": ("post-rock", "punk"),
+                "Punk Band": ("hardcore punk",),
+                "Other Band": ("jazz",),
+            },
+        )
+
+        self.assertEqual(table.rows[0].style, "bold bright_yellow")
+        self.assertIsNone(table.rows[1].style)
+        self.assertIsNone(table.rows[2].style)
+        self.assertIsNone(table.rows[3].style)
 
     def test_artist_genres_omit_broad_tags_covered_by_specific_tags(self) -> None:
         event = Event(

@@ -152,7 +152,7 @@ class GenreEnricher:
             return ()
         genres = tuple(
             dict.fromkeys(
-                tag["name"]
+                tag["name"].lower()
                 for tag in tags
                 if isinstance(tag, dict) and isinstance(tag.get("name"), str)
             )
@@ -213,7 +213,7 @@ class GenreEnricher:
             return ()
         genres = tuple(
             dict.fromkeys(
-                tag["name"]
+                tag["name"].lower()
                 for tag in tags
                 if isinstance(tag, dict) and isinstance(tag.get("name"), str)
             )
