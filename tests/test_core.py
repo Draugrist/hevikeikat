@@ -28,6 +28,18 @@ class DisplayTests(unittest.TestCase):
         self.assertIn("Band One, Band Two", rendered)
         self.assertIn("https://example.test/event", rendered)
 
+    def test_artist_genres_are_rendered_when_available(self) -> None:
+        event = Event(
+            date=date(2027, 5, 12),
+            venue="Bar Kotelo",
+            url="https://example.test/event",
+            artists=("Band One", "Band Two"),
+        )
+
+        rendered = render_events([event], {"Band One": ("Rock", "Punk")})
+
+        self.assertIn("Band One (Rock, Punk), Band Two", rendered)
+
     def test_display_writes_to_given_stream(self) -> None:
         output = io.StringIO()
         display_events([], output=output)

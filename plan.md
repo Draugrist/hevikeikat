@@ -128,6 +128,7 @@ Non-interactive terminal output with table of date, venue, link to event, bands 
 ### Step 2, genres
 
 - Local data/artists.json file for caching genres
+- Read email from config file to create User-Agent
 - Check cache first, then fetch from MusicBrainz and store to cache
 - Display genres in output
 

@@ -36,3 +36,6 @@ htmlcov/
 .coverage
 .coverage.*
 coverage.xml
+
+# Actual config
+config.json
