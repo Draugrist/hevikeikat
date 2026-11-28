@@ -3,13 +3,14 @@ import logging
 
 from .collectors.base import Collector
 from .collectors.kotelo import BarKoteloCollector
+from .collectors.maanalainen import MaanalainenCollector
 from .display import display_events
 from .enrichment.musicbrainz import GenreEnricher, load_musicbrainz_config
 from .runner import collect_events
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
 
-COLLECTORS: tuple[Collector, ...] = (BarKoteloCollector(),)
+COLLECTORS: tuple[Collector, ...] = (BarKoteloCollector(), MaanalainenCollector())
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

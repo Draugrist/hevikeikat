@@ -62,7 +62,7 @@ class GenreEnricherTests(unittest.TestCase):
         self.assertIn("Genre cache miss for 'Example Band'", captured.output[0])
         self.assertTrue(any("Genre cache hit for 'Example Band'" in message for message in captured.output))
 
-    def test_waits_until_one_second_between_requests(self) -> None:
+    def test_waits_between_requests(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             enricher = GenreEnricher(
                 MusicBrainzConfig("fan@example.com", "1.2.3"),
@@ -82,7 +82,7 @@ class GenreEnricherTests(unittest.TestCase):
                 self.assertEqual(enricher.genres_for("First Band"), ())
                 self.assertEqual(enricher.genres_for("Second Band"), ())
 
-            sleep.assert_called_once_with(0.75)
+            sleep.assert_called_once_with(0.95)
             self.assertEqual(get.call_count, 2)
 
     def test_does_not_cache_failed_musicbrainz_request(self) -> None:

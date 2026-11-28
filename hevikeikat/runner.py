@@ -16,6 +16,7 @@ def collect_events(collectors: Sequence[Collector]) -> list[Event]:
     events: list[Event] = []
     with httpx.Client(timeout=20, follow_redirects=True) as client:
         for collector in collectors:
+            print(f"Loading events from {collector.venue}...")
             try:
                 events.extend(collector.collect(client))
             except Exception:

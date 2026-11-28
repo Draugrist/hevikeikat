@@ -141,7 +141,7 @@ def parse_events(html: str, *, today: date | None = None) -> list[Event]:
         if artists:
             events.append(_make_event(event_date, artists, time_value))
 
-    return sorted(events, key=lambda event: event.date)
+    return events
 
 
 class BarKoteloCollector:
