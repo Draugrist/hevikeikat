@@ -31,6 +31,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     logging.getLogger().setLevel(logging.DEBUG if args.verbose else logging.WARNING)
+    print("Starting Hevikeikat")
 
     events = collect_events(COLLECTORS)
     artists = dict.fromkeys(artist for event in events for artist in event.artists)

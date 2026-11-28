@@ -65,7 +65,7 @@ def _artists_text(
     text = Text()
     for index, artist in enumerate(artists):
         if index:
-            text.append("\n\n")
+            text.append("\n")
         text.append(artist, style="bold")
 
         genres = genres_by_artist.get(artist)
