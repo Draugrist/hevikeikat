@@ -16,6 +16,7 @@ GENRE_SUPPRESSION_RULES = {
     "metalcore": ("metal",),
     "stoner rock": ("stoner metal",),
 }
+IGNORED_GENRES = {"seen live", "singer-songwriter"}
 
 
 def _focused_genres(genres: Sequence[str]) -> tuple[str, ...]:
@@ -43,7 +44,7 @@ def _focused_genres(genres: Sequence[str]) -> tuple[str, ...]:
     return tuple(
         genre
         for genre, tokens in unique_tokenized
-        if normalized[genre] not in suppressed
+        if normalized[genre] not in suppressed | IGNORED_GENRES
         and (
             not tokens
             or not any(

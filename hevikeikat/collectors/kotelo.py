@@ -14,7 +14,6 @@ _EVENT_DATE = re.compile(r"^(\d{1,2})\.(?:-(\d{1,2})\.)?(\d{1,2})\.(\d{4})$")
 _NIGHT_LINEUP = re.compile(r"^(\d{1,2})\.(\d{1,2})\.\s*:\s*(.+)$")
 _START_TIME = re.compile(r"\bklo\s*(\d{1,2})(?::(\d{2}))?", re.IGNORECASE)
 _NON_ARTIST = re.compile(r"\b(liput|lippu|keikat|keikka|vapaa\s+p\u00e4\u00e4sy|loppuunmyyty)\b", re.IGNORECASE)
-_COUNTRY_SUFFIX = re.compile(r"\s+\([A-Z]{2,3}(?:/[A-Z]{2,3})*\)$")
 
 
 class _TextBlockParser(HTMLParser):
@@ -75,10 +74,6 @@ def _start_time(lines: list[str]) -> time | None:
     return None
 
 
-def _normalize_artist(value: str) -> str:
-    return _COUNTRY_SUFFIX.sub("", value).title()
-
-
 def _make_event(event_date: date, artists: tuple[str, ...], start_time: time | None) -> Event:
     return Event(
         date=event_date,
@@ -115,7 +110,7 @@ def parse_events(html: str, *, today: date | None = None) -> list[Event]:
             except ValueError:
                 continue
             artists = tuple(
-                _normalize_artist(artist.strip())
+                artist.strip()
                 for artist in lineup.split(",")
                 if artist.strip()
             )
@@ -133,7 +128,7 @@ def parse_events(html: str, *, today: date | None = None) -> list[Event]:
             continue
 
         artists = tuple(
-            _normalize_artist(line) for line in lines
+            line for line in lines
             if not _event_dates(line)
             and not _NIGHT_LINEUP.fullmatch(line)
             and not _NON_ARTIST.search(line)

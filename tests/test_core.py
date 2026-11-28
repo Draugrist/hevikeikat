@@ -101,6 +101,23 @@ class DisplayTests(unittest.TestCase):
         self.assertIn("METALCORE", rendered)
         self.assertNotIn("Metal · METALCORE", rendered)
 
+    def test_artist_genres_omit_ignored_genres(self) -> None:
+        event = Event(
+            date=date(2027, 5, 12),
+            venue="Bar Kotelo",
+            url="https://example.test/event",
+            artists=("Band One",),
+        )
+
+        rendered = render_events(
+            [event],
+            {"Band One": ("  Seen Live ", "singer-songwriter", "Doom Metal")},
+        )
+
+        self.assertIn("Doom Metal", rendered)
+        self.assertNotIn("Seen Live", rendered)
+        self.assertNotIn("singer-songwriter", rendered)
+
     def test_artist_genres_deduplicate_punctuation_variants(self) -> None:
         event = Event(
             date=date(2027, 5, 12),

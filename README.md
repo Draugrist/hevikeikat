@@ -1,7 +1,8 @@
 # Hevikeikat
 
-A command-line music gig scanner. The CLI currently collects upcoming events
-from Bar Kotelo and annotates artists with genres. Genre results are cached in
+A command-line music gig scanner. The CLI collects upcoming events from Bar
+Kotelo, Kulttuurikeskus Maanalainen, and Vastavirta-Klubi, then annotates
+artists with genres. Genre results are cached in
 `hevikeikat/data/artists.json`; uncached artists are looked up through
 MusicBrainz, with requests limited to one per second.
 
