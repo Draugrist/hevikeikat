@@ -1,7 +1,12 @@
 import re
 import sys
 from collections.abc import Mapping, Sequence
+from io import StringIO
 from typing import TextIO
+
+from rich.console import Console
+from rich.table import Table
+from rich.text import Text
 
 from .collectors.base import Event
 
@@ -53,40 +58,68 @@ def _focused_genres(genres: Sequence[str]) -> tuple[str, ...]:
     )
 
 
+def _artists_text(
+    artists: Sequence[str],
+    genres_by_artist: Mapping[str, Sequence[str]],
+) -> Text:
+    text = Text()
+    for index, artist in enumerate(artists):
+        if index:
+            text.append("\n\n")
+        text.append(artist, style="bold")
+
+        genres = genres_by_artist.get(artist)
+        if genres:
+            focused = _focused_genres(genres)
+            if focused:
+                text.append("\n  ")
+                text.append(" · ".join(focused), style="dim cyan")
+    return text
+
+
+def _build_table(
+    events: Sequence[Event],
+    genres_by_artist: Mapping[str, Sequence[str]],
+) -> Table:
+    table = Table(
+        show_header=True,
+        header_style="bold magenta",
+        border_style="bright_black",
+        pad_edge=True,
+        expand=True,
+    )
+    table.add_column("DATE", style="cyan", no_wrap=True)
+    table.add_column("TIME", style="yellow", no_wrap=True)
+    table.add_column("VENUE", style="bold")
+    table.add_column("ARTISTS")
+    table.add_column("URL", style="cyan")
+
+    for index, event in enumerate(events):
+        table.add_row(
+            Text(event.date.strftime("%a %d.%m.%Y")),
+            Text(event.start_time.strftime("%H:%M") if event.start_time else "-"),
+            Text(event.venue),
+            _artists_text(event.artists, genres_by_artist),
+            Text(event.url, style="cyan", no_wrap=False),
+            end_section=index < len(events) - 1,
+        )
+    return table
+
+
 def render_events(
     events: Sequence[Event],
     genres_by_artist: Mapping[str, Sequence[str]] | None = None,
 ) -> str:
+    output = StringIO()
+    console = Console(file=output, width=100, color_system=None)
+
+    console.print(Text("Hevikeikat", style="bold magenta"))
     if not events:
-        return "No upcoming gigs found."
+        console.print(Text("No upcoming gigs found.", style="dim"))
+        return output.getvalue().rstrip("\n")
 
-    genres_by_artist = genres_by_artist or {}
-    headers = ("DATE", "TIME", "VENUE", "ARTISTS", "URL")
-    rows = [
-        (
-            event.date.strftime("%a %d.%m.%Y"),
-            event.start_time.strftime("%H:%M") if event.start_time else "-",
-            event.venue,
-            ", ".join(
-                f"{artist} ({', '.join(_focused_genres(genres))})" if (genres := genres_by_artist.get(artist)) else artist
-                for artist in event.artists
-            ),
-            event.url,
-        )
-        for event in events
-    ]
-    widths = [
-        max(len(header), *(len(row[index]) for row in rows))
-        for index, header in enumerate(headers)
-    ]
-
-    lines = ["  ".join(value.ljust(widths[index]) for index, value in enumerate(headers))]
-    lines.append("  ".join("-" * width for width in widths))
-    lines.extend(
-        "  ".join(value.ljust(widths[index]) for index, value in enumerate(row))
-        for row in rows
-    )
-    return "\n".join(lines)
+    console.print(_build_table(events, genres_by_artist or {}))
+    return output.getvalue().rstrip("\n")
 
 
 def display_events(
@@ -94,4 +127,11 @@ def display_events(
     output: TextIO = sys.stdout,
     genres_by_artist: Mapping[str, Sequence[str]] | None = None,
 ) -> None:
-    print(render_events(events, genres_by_artist), file=output)
+    console = Console(file=output)
+    console.print(Text("Hevikeikat", style="bold magenta"))
+
+    if not events:
+        console.print(Text("No upcoming gigs found.", style="dim"))
+        return
+
+    console.print(_build_table(events, genres_by_artist or {}))

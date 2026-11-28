@@ -10,7 +10,10 @@ from hevikeikat.main import parse_args
 
 class DisplayTests(unittest.TestCase):
     def test_empty_events_have_clear_message(self) -> None:
-        self.assertEqual(render_events([]), "No upcoming gigs found.")
+        rendered = render_events([])
+
+        self.assertIn("Hevikeikat", rendered)
+        self.assertIn("No upcoming gigs found.", rendered)
 
     def test_event_fields_are_rendered(self) -> None:
         event = Event(
@@ -23,13 +26,37 @@ class DisplayTests(unittest.TestCase):
 
         rendered = render_events([event])
 
+        self.assertIn("Hevikeikat", rendered)
         self.assertIn("Wed 12.05.2027", rendered)
         self.assertIn("20:30", rendered)
         self.assertIn("Bar Kotelo", rendered)
-        self.assertIn("Band One, Band Two", rendered)
+        self.assertIn("Band One", rendered)
+        self.assertIn("Band Two", rendered)
         self.assertIn("https://example.test/event", rendered)
 
-    def test_artist_genres_are_rendered_when_available(self) -> None:
+    def test_different_gigs_have_a_separator(self) -> None:
+        events = (
+            Event(
+                date=date(2027, 5, 12),
+                venue="First Venue",
+                url="https://example.test/first",
+                artists=("First Band",),
+            ),
+            Event(
+                date=date(2027, 5, 13),
+                venue="Second Venue",
+                url="https://example.test/second",
+                artists=("Second Band",),
+            ),
+        )
+
+        rendered = render_events(events)
+
+        self.assertIn("First Venue", rendered)
+        self.assertIn("Second Venue", rendered)
+        self.assertIn("├", rendered)
+
+    def test_artist_genres_are_rendered_on_separate_rows(self) -> None:
         event = Event(
             date=date(2027, 5, 12),
             venue="Bar Kotelo",
@@ -39,7 +66,10 @@ class DisplayTests(unittest.TestCase):
 
         rendered = render_events([event], {"Band One": ("Rock", "Punk")})
 
-        self.assertIn("Band One (Rock, Punk), Band Two", rendered)
+        self.assertIn("Band One", rendered)
+        self.assertIn("Rock · Punk", rendered)
+        self.assertIn("Band Two", rendered)
+        self.assertNotIn("Band One (Rock, Punk), Band Two", rendered)
 
     def test_artist_genres_omit_broad_tags_covered_by_specific_tags(self) -> None:
         event = Event(
@@ -54,7 +84,9 @@ class DisplayTests(unittest.TestCase):
             {"Band One": ("Metal", "Black Metal", "Rock", "Party Rock", "Art")},
         )
 
-        self.assertIn("Band One (Black Metal, Party Rock, Art)", rendered)
+        self.assertIn("Black Metal", rendered)
+        self.assertIn("Party Rock", rendered)
+        self.assertIn("Art", rendered)
 
     def test_artist_genres_apply_code_defined_suppression_rules(self) -> None:
         event = Event(
@@ -66,7 +98,8 @@ class DisplayTests(unittest.TestCase):
 
         rendered = render_events([event], {"Band One": ("Metal", "METALCORE")})
 
-        self.assertIn("Band One (METALCORE)", rendered)
+        self.assertIn("METALCORE", rendered)
+        self.assertNotIn("Metal · METALCORE", rendered)
 
     def test_artist_genres_deduplicate_punctuation_variants(self) -> None:
         event = Event(
@@ -81,14 +114,17 @@ class DisplayTests(unittest.TestCase):
             {"Band One": ("death-doom metal", "death doom metal")},
         )
 
-        self.assertIn("Band One (death-doom metal)", rendered)
+        self.assertIn("death-doom metal", rendered)
         self.assertNotIn("death doom metal", rendered)
 
     def test_display_writes_to_given_stream(self) -> None:
         output = io.StringIO()
         display_events([], output=output)
 
-        self.assertEqual(output.getvalue(), "No upcoming gigs found.\n")
+        value = output.getvalue()
+        self.assertIn("Hevikeikat", value)
+        self.assertIn("No upcoming gigs found.", value)
+        self.assertNotIn("\x1b[", value)
 
 
 class RunnerTests(unittest.TestCase):

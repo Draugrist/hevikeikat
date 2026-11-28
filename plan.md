@@ -135,6 +135,11 @@ Non-interactive terminal output with table of date, venue, link to event, bands 
 ### Step 3, improve output
 
 - Use `Rich` library for prettier output
+- Add a styled Hevikeikat title and compact, terminal-width-aware table
+- Show each band on its own row in the Artists column
+- Show that band's focused genres directly beneath the band name on the same row
+- Use restrained colors for headings and secondary genre text
+- Keep output readable and free of ANSI codes when redirected to a file or pipe
 
 ### Step 4, more venues
 

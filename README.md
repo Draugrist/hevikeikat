@@ -37,3 +37,10 @@ MusicBrainz searches and return genre information only from the local cache.
 
 Collector tests use saved HTML pages in `tests/fixtures` and do not require a
 live network connection.
+
+## Output
+
+The CLI displays a styled Hevikeikat table that adapts to the terminal width.
+Each band appears on its own row in the Artists column, with focused genres
+shown below the band name. When output is redirected or piped, Rich omits ANSI
+color codes automatically.
