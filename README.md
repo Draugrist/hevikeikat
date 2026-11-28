@@ -45,3 +45,7 @@ The CLI displays a styled Hevikeikat table that adapts to the terminal width.
 Each band appears on its own row in the Artists column, with focused genres
 shown below the band name. When output is redirected or piped, Rich omits ANSI
 color codes automatically.
+
+## License
+
+This project is licensed with MIT license. See [LICENSE](LICENSE).
