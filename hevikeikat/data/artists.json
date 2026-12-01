@@ -382,51 +382,37 @@
   "Kirjakerho": [],
   "Kuolema-duo": [],
   "Vision 2000": [],
-  "Hulda Huima duo": {
+  "Kotirauha": [],
+  "Sumu": [],
+  "Skyjoggers": [
+    "finland",
+    "space rock",
+    "psychedelic rock",
+    "stoner rock",
+    "tampere",
+    "heavy psych"
+  ],
+  "Pystyyn Kuolleet Hipit": [
+    "punk",
+    "finnish",
+    "rap rock",
+    "77 punk",
+    "alternative punk"
+  ],
+  "Echolove": [
+    "stoner rock",
+    "rock",
+    "blues rock",
+    "indie rock",
+    "estonian",
+    "estonia",
+    "eesti"
+  ],
+  "Fredrik Ljungkvist & Jonathan Bäckström & Joonas Leppänen": {
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Putkireiska": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Mimosa & Pada": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Sydänyön Evankeliumi Ii:": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Dj Mänty": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "R4VITY-bingo": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Mph3": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Kaista Goes Vastavirta": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "’Áháchí": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Kotidisko Risto & Erkki Käsimerkki": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Tähdet & Don": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Ville Leinonen & Hot Heros": {
+  "Kinnuset": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -438,23 +424,7 @@
     "status": "not_found",
     "provider": "lastfm"
   },
-  "KoKuFa (Konsta, Kusti & Faarao)": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Niko Ikon": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Kinnuset": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Fredrik Ljungkvist & Jonathan Bäckström & Joonas Leppänen": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Sin-Kal-Zón": {
+  "Tähdet & Don": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -466,7 +436,23 @@
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Bluna-O": {
+  "Kotidisko Risto & Erkki Käsimerkki": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Ville Leinonen & Hot Heros": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Mimosa & Pada": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Nuori Ilves": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "’Áháchí": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -474,15 +460,79 @@
     "status": "not_found",
     "provider": "lastfm"
   },
+  "Cheezy Fingers": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Sydänyön Evankeliumi Ii:": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Cuntykuma b2b Tapsa": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Säädöt (21.00) + kikkerikisat": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Sin-Kal-Zón": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Herkkisjetro": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Kaista Goes Vastavirta": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Dj Mänty": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Hulda Huima duo": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "R4VITY-bingo": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Mph3": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "KoKuFa (Konsta, Kusti & Faarao)": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Putkireiska": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Bluna-O": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
   "Uto Epilä": {
     "status": "not_found",
     "provider": "lastfm"
   },
-  "DJ Meskaliini (raplive) + yllätyksiä": {
+  "Niko Ikon": {
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Nuori Ilves": {
+  "Nilkki6000": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Dj Ronioni": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "DJ Meskaliini (raplive) + yllätyksiä": {
     "status": "not_found",
     "provider": "lastfm"
   }

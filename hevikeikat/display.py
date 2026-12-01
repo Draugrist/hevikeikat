@@ -65,10 +65,14 @@ def _focused_genres(genres: Sequence[str]) -> tuple[str, ...]:
 
 
 def _artists_text(
+    title: str,
     artists: Sequence[str],
     genres_by_artist: Mapping[str, Sequence[str]],
 ) -> Text:
     text = Text()
+    if title:
+        text.append(title, style="bold underline bright_magenta")
+        text.append("\n")
     for index, artist in enumerate(artists):
         if index:
             text.append("\n")
@@ -133,7 +137,7 @@ def _build_table(
             Text(event.date.strftime("%a %d.%m.%Y")),
             Text(event.start_time.strftime("%H:%M") if event.start_time else "-"),
             Text(event.venue),
-            _artists_text(event.artists, genres_by_artist),
+            _artists_text(event.title, event.artists, genres_by_artist),
             Text(event.url, style="cyan", no_wrap=False),
             style=_event_emphasis_style(event.artists, genres_by_artist),
             end_section=index < len(events) - 1,

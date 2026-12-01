@@ -74,13 +74,14 @@ def _start_time(lines: list[str]) -> time | None:
     return None
 
 
-def _make_event(event_date: date, artists: tuple[str, ...], start_time: time | None) -> Event:
+def _make_event(event_date: date, artists: tuple[str, ...], start_time: time | None, title: str | None = None) -> Event:
     return Event(
         date=event_date,
         venue=VENUE,
         url=SOURCE_URL,
         artists=artists,
         start_time=start_time,
+        title=title,
     )
 
 
@@ -127,14 +128,19 @@ def parse_events(html: str, *, today: date | None = None) -> list[Event]:
         if event_date < today:
             continue
 
-        artists = tuple(
+        artist_lines = tuple(
             line for line in lines
             if not _event_dates(line)
             and not _NIGHT_LINEUP.fullmatch(line)
             and not _NON_ARTIST.search(line)
         )
-        if artists:
-            events.append(_make_event(event_date, artists, time_value))
+        title = next(
+            (line[:-1].rstrip() for line in artist_lines if line.endswith(":")),
+            None,
+        )
+        artists = tuple(line for line in artist_lines if not line.endswith(":"))
+        if artists or title:
+            events.append(_make_event(event_date, artists, time_value, title))
 
     return events
 

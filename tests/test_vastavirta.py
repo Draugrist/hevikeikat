@@ -30,6 +30,14 @@ class VastavirtaCollectorTests(unittest.TestCase):
             next(event.artists for event in events if event.date == date(2026, 12, 5) and event.start_time == time(17, 30)),
             ("Hautaustoimisto", "Loppuromahdus", "’Áháchí"),
         )
+        self.assertEqual(
+            next(event.title for event in events if event.date == date(2026, 12, 4) and event.start_time == time(18, 30)),
+            "TALVIPUUTARHA",
+        )
+        self.assertEqual(
+            next(event.title for event in events if event.date == date(2026, 12, 5) and event.start_time == time(17, 30)),
+            "BACK TO PLAN A : A Solidarity show",
+        )
         self.assertTrue(all(event.venue == "Vastavirta-Klubi" for event in events))
         self.assertTrue(all(event.url == SOURCE_URL for event in events))
         self.assertNotIn(("Tietovisa",), [event.artists for event in events])

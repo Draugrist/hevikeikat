@@ -83,8 +83,9 @@ def parse_events(html: str, *, today: date | None = None) -> list[Event]:
         if event_date < today:
             continue
 
+        title = None
         if ":" in lineup:
-            lineup = lineup.rsplit(":", 1)[1].strip()
+            title, lineup = (part.strip() for part in lineup.rsplit(":", 1))
         if lineup.casefold() in _IGNORED_EVENTS:
             continue
         artists = tuple(
@@ -100,6 +101,7 @@ def parse_events(html: str, *, today: date | None = None) -> list[Event]:
                     url=SOURCE_URL,
                     artists=artists,
                     start_time=start_time,
+                    title=title,
                 )
             )
 

@@ -20,7 +20,7 @@ It is a CLI program which is ran manually by the user. There is no scheduling or
 |Vastavirta-klubi|https://vastavirta.net/|
 |Bar Kotelo|https://barkotelo.fi/Keikat/|
 |F54|https://f54.fi/ohjelma/|
-|Tullikamari|https://tullikamari.fi/en/events/|
+|Tullikamari|https://tullikamari.fi/ohjelma/|
 |Tavara-asema|https://tavara-asema.fi/ohjelma/|
 
 Possible source for future https://www.gigtown.fi/tampere

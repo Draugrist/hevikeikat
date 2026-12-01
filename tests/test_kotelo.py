@@ -57,6 +57,8 @@ class BarKoteloCollectorTests(unittest.TestCase):
         self.assertTrue(all(event.venue == "Bar Kotelo" for event in events))
         self.assertTrue(all(event.url == SOURCE_URL for event in events))
         self.assertNotIn(date(2025, 2, 1), [event.date for event in events])
+        self.assertEqual(events[7].title, "SYDÄNYÖN EVANKELIUMI II")
+        self.assertEqual(events[7].artists, ("Horna", "Kratti"))
 
     def test_collect_fetches_source_and_parses_response(self) -> None:
         requests: list[httpx.Request] = []

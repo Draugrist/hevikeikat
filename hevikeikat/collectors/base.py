@@ -23,6 +23,7 @@ class Event:
     url: str
     artists: tuple[str, ...]
     start_time: time | None = None
+    title: str | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(
