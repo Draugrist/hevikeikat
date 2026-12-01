@@ -4,6 +4,7 @@ import logging
 from .collectors.base import Collector
 from .collectors.kotelo import BarKoteloCollector
 from .collectors.maanalainen import MaanalainenCollector
+from .collectors.static import StaticCollector
 from .collectors.vastavirta import VastavirtaCollector
 from .display import display_events, filter_metal_events
 from .enrichment.musicbrainz import GenreEnricher, load_musicbrainz_config
@@ -11,7 +12,12 @@ from .runner import collect_events
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
 
-COLLECTORS: tuple[Collector, ...] = (BarKoteloCollector(), MaanalainenCollector(), VastavirtaCollector())
+COLLECTORS: tuple[Collector, ...] = (
+    BarKoteloCollector(),
+    MaanalainenCollector(),
+    VastavirtaCollector(),
+    StaticCollector(),
+)
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
