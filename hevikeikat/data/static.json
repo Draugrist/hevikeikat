@@ -1,1 +1,39 @@
-[]
+[
+    {
+        "date": "2027-06-18",
+        "venue": "Ankea Festival",
+        "url": "https://ankeafestival.com/",
+        "artists": [
+            "Igorrr",
+            "Alcest",
+            "Emma Ruth Rundle",
+            "Plini",
+            "Sara",
+            "Long Distance Calling",
+            "Slow Crush",
+            "Karmanjakah",
+            "An Abstract Illusion",
+            "Polymoon"
+        ],
+        "title": "Ankea Festival - Day 1"
+    },
+    {
+        "date": "2027-06-19",
+        "venue": "Ankea Festival",
+        "url": "https://ankeafestival.com/",
+        "artists": [
+            "Cult of Luna",
+            "Pain of Salvation",
+            "HEALTH",
+            "We Lost The Sea",
+            "Einar Solberg",
+            "Kalandra",
+            "Der Weg Einer Freiher",
+            "Heretoir",
+            "Vulkan",
+            "IKINÄ",
+            "Noiduin"
+        ],
+        "title": "Ankea Festival - Day 2"
+    }
+]

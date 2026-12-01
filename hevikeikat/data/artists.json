@@ -408,83 +408,159 @@
     "estonia",
     "eesti"
   ],
-  "Fredrik Ljungkvist & Jonathan Bäckström & Joonas Leppänen": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Kinnuset": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Ben Hillo": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Sumu + kikkerikisat": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Tähdet & Don": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
+  "Emma Ruth Rundle": [
+    "folk",
+    "drone",
+    "ambient",
+    "post-rock",
+    "experimental",
+    "singer-songwriter",
+    "dream pop",
+    "contemporary folk",
+    "female vocalists",
+    "american"
+  ],
+  "Sara": [
+    "finnish",
+    "alternative rock",
+    "alternative metal",
+    "alternative",
+    "metal",
+    "rock",
+    "eurobeat",
+    "finland",
+    "finnish metal",
+    "suomi"
+  ],
+  "Slow Crush": [
+    "shoegaze",
+    "dream pop",
+    "post-rock",
+    "post-punk",
+    "belgian",
+    "belgium",
+    "indie",
+    "alternative rock",
+    "noise pop",
+    "shoegazer"
+  ],
+  "An Abstract Illusion": [
+    "progressive death metal",
+    "death metal",
+    "melodic death metal",
+    "progressive metal",
+    "atmospheric death metal",
+    "swedish",
+    "sweden",
+    "ambient death metal",
+    "progressive melodic death metal",
+    "metal"
+  ],
+  "Polymoon": [
+    "psychedelic rock",
+    "space rock",
+    "finland",
+    "finnish",
+    "rock",
+    "progressive rock",
+    "psychedelic",
+    "tampere",
+    "psychedelic metal"
+  ],
+  "Cult of Luna": [
+    "post-metal",
+    "sludge",
+    "doom metal",
+    "progressive metal",
+    "post-rock",
+    "sludge metal",
+    "swedish",
+    "post-hardcore",
+    "metal",
+    "atmospheric sludge"
+  ],
+  "Pain of Salvation": [
+    "progressive metal",
+    "progressive rock",
+    "progressive",
+    "metal",
+    "swedish",
+    "rock",
+    "experimental",
+    "experimental metal",
+    "intelligent metal",
+    "guitar"
+  ],
+  "Health": [
+    "noise rock",
+    "experimental",
+    "noise",
+    "post-punk",
+    "indie",
+    "electronic",
+    "industrial",
+    "american",
+    "experimental rock",
+    "no wave"
+  ],
+  "We Lost The Sea": [
+    "post-metal",
+    "post-rock",
+    "sludge",
+    "experimental",
+    "australian",
+    "post rock",
+    "australia",
+    "experimental metal",
+    "post metal",
+    "instrumental"
+  ],
+  "Einar Solberg": [
+    "progressive rock",
+    "pop",
+    "norwegian",
+    "norway",
+    "progressive pop",
+    "eclectic",
+    "avantpop",
+    "art pop",
+    "progressive metal",
+    "experimental"
+  ],
+  "Heretoir": [
+    "black metal",
+    "shoegaze",
+    "depressive black metal",
+    "atmospheric black metal",
+    "post-black metal",
+    "suicidal black metal",
+    "blackgaze",
+    "german",
+    "post-rock",
+    "dsbm"
+  ],
+  "Ikinä": [
+    "alternative metal",
+    "progressive metal",
+    "finnish",
+    "metalcore",
+    "metal",
+    "suomi",
+    "alternative rock",
+    "finland",
+    "female fronted metal",
+    "female vocalists"
+  ],
+  "Noiduin": [
+    "neofolk",
+    "folk",
+    "dark folk",
+    "finnish",
+    "paganfolk",
+    "nordic folk",
+    "darkfolk"
+  ],
   "Rääkkäys": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Saara Heikkilä & Saki Yokayama": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Kotidisko Risto & Erkki Käsimerkki": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Ville Leinonen & Hot Heros": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Mimosa & Pada": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Nuori Ilves": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "’Áháchí": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Älyämpäri": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Cheezy Fingers": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Sydänyön Evankeliumi Ii:": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Cuntykuma b2b Tapsa": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Säädöt (21.00) + kikkerikisat": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Sin-Kal-Zón": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Herkkisjetro": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Kaista Goes Vastavirta": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -492,27 +568,19 @@
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Hulda Huima duo": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "R4VITY-bingo": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Mph3": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "KoKuFa (Konsta, Kusti & Faarao)": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
   "Putkireiska": {
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Bluna-O": {
+  "Sin-Kal-Zón": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Säädöt (21.00) + kikkerikisat": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Fredrik Ljungkvist & Jonathan Bäckström & Joonas Leppänen": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -524,7 +592,7 @@
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Nilkki6000": {
+  "Mimosa & Pada": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -532,7 +600,95 @@
     "status": "not_found",
     "provider": "lastfm"
   },
+  "Der Weg Einer Freiher": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "R4VITY-bingo": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Hulda Huima duo": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Bluna-O": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Herkkisjetro": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Cheezy Fingers": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Kaista Goes Vastavirta": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "’Áháchí": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Nilkki6000": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
   "DJ Meskaliini (raplive) + yllätyksiä": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Mph3": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Kinnuset": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Cuntykuma b2b Tapsa": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Saara Heikkilä & Saki Yokayama": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Kotidisko Risto & Erkki Käsimerkki": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "KoKuFa (Konsta, Kusti & Faarao)": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Älyämpäri": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Nuori Ilves": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Ben Hillo": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Sydänyön Evankeliumi Ii:": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Sumu + kikkerikisat": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Tähdet & Don": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Ville Leinonen & Hot Heros": {
     "status": "not_found",
     "provider": "lastfm"
   }
