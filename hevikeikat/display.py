@@ -23,7 +23,7 @@ IGNORED_GENRES = {"seen live", "singer-songwriter", "finnish", "finland", "europ
     "nordic", "estonian", "germany", "england", "suomi", "france", "korean", "deutsch",
     "german", "spanish", "spain", "american", "all", "finnish metal", "female vocalists",
     "belgian", "belgium", "swedish", "sweden", "tampere", "australian", "australia",
-    "norwegian", "nordway", "female fronted metal"}
+    "norwegian", "norway", "female fronted metal", "french"}
 
 
 def _focused_genres(genres: Sequence[str]) -> tuple[str, ...]:

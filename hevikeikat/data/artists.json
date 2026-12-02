@@ -560,71 +560,91 @@
     "nordic folk",
     "darkfolk"
   ],
-  "Rääkkäys": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Dj Mänty": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Putkireiska": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Sin-Kal-Zón": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Säädöt (21.00) + kikkerikisat": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Fredrik Ljungkvist & Jonathan Bäckström & Joonas Leppänen": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Uto Epilä": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Niko Ikon": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Mimosa & Pada": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Dj Ronioni": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Der Weg Einer Freiher": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "R4VITY-bingo": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Hulda Huima duo": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Bluna-O": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Herkkisjetro": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Cheezy Fingers": {
-    "status": "not_found",
-    "provider": "lastfm"
-  },
-  "Kaista Goes Vastavirta": {
+  "Igorrr": [
+    "breakcore",
+    "experimental",
+    "electronic",
+    "idm",
+    "baroque",
+    "avant-garde",
+    "french",
+    "death metal",
+    "experimental breaks",
+    "baroquecore"
+  ],
+  "Alcest": [
+    "shoegaze",
+    "black metal",
+    "post-rock",
+    "atmospheric black metal",
+    "atmospheric",
+    "post-black metal",
+    "blackgaze",
+    "french",
+    "post-metal",
+    "metal"
+  ],
+  "Plini": [
+    "progressive metal",
+    "instrumental",
+    "progressive rock",
+    "fusion",
+    "jazz",
+    "jazz fusion",
+    "australian",
+    "djent",
+    "australia",
+    "progressive"
+  ],
+  "Long Distance Calling": [
+    "post-rock",
+    "instrumental",
+    "progressive rock",
+    "german",
+    "post rock",
+    "post-metal",
+    "experimental",
+    "progressive metal",
+    "atmospheric",
+    "progressive"
+  ],
+  "Karmanjakah": [
+    "progressive metal",
+    "djent",
+    "swedish",
+    "sweden",
+    "thall",
+    "progressive rock",
+    "metal",
+    "metalcore",
+    "post-metal",
+    "math metal"
+  ],
+  "Kalandra": [
+    "folk",
+    "norwegian",
+    "rock",
+    "blues",
+    "czech",
+    "singer-songwriter",
+    "classic rock",
+    "folk rock",
+    "norway",
+    "blues rock"
+  ],
+  "Vulkan": [
+    "progressive rock",
+    "progressive metal",
+    "sweden",
+    "swedish",
+    "underground hip-hop",
+    "alternative rock",
+    "progressive",
+    "hard rock",
+    "hip-hop",
+    "rock"
+  ],
+  "DJ Meskaliini (raplive) + yllätyksiä": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -636,19 +656,35 @@
     "status": "not_found",
     "provider": "lastfm"
   },
-  "DJ Meskaliini (raplive) + yllätyksiä": {
+  "Rääkkäys": {
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Mph3": {
+  "Putkireiska": {
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Kinnuset": {
+  "Bluna-O": {
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Cuntykuma b2b Tapsa": {
+  "Uto Epilä": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Herkkisjetro": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Dj Mänty": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Dj Ronioni": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Kaista Goes Vastavirta": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -656,7 +692,7 @@
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Kotidisko Risto & Erkki Käsimerkki": {
+  "Ben Hillo": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -668,11 +704,19 @@
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Nuori Ilves": {
+  "Säädöt (21.00) + kikkerikisat": {
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Ben Hillo": {
+  "Cheezy Fingers": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Kotidisko Risto & Erkki Käsimerkki": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Niko Ikon": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -680,7 +724,31 @@
     "status": "not_found",
     "provider": "lastfm"
   },
+  "Der Weg Einer Freiher": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Sin-Kal-Zón": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Cuntykuma b2b Tapsa": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "R4VITY-bingo": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
   "Sumu + kikkerikisat": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Ville Leinonen & Hot Heros": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Hulda Huima duo": {
     "status": "not_found",
     "provider": "lastfm"
   },
@@ -688,7 +756,23 @@
     "status": "not_found",
     "provider": "lastfm"
   },
-  "Ville Leinonen & Hot Heros": {
+  "Nuori Ilves": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Fredrik Ljungkvist & Jonathan Bäckström & Joonas Leppänen": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Mimosa & Pada": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Kinnuset": {
+    "status": "not_found",
+    "provider": "lastfm"
+  },
+  "Mph3": {
     "status": "not_found",
     "provider": "lastfm"
   }
